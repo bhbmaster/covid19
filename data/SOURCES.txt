@@ -1,43 +1,111 @@
-Bundled historical COVID datasets
+COVID-19 dashboard source register
 =================================
 
-COVID daily reporting has ended. The plotters now read these local snapshots
-instead of downloading on every run. Original online URLs are kept as comments
-in the Python scripts and as constants in common.py.
+Exact download URLs and Socrata selections are in dashboard/feeds.py.
+The generated CSV files identify the place, metric, source, reporting period,
+observation date and value. Source labels on each graph link to the publisher.
 
-Downloaded: 2026-08-22 (same series that still worked from the live URLs)
+World
+-----
+WHO COVID-19 dashboard, https://data.who.int/dashboards/covid19/data
+The weekly release supplies the long-running global and country series.
+Daily-file reporting can include backlogs. A blank New_cases or New_deaths
+does not establish a fresh country observation. The global cumulative sum
+includes earlier cumulative values that WHO still lists for those places.
+WHO may revise past periods. Reported cases represent detected cases.
 
-owid-compact.csv
-  World cases/deaths used by covid19plot.py
-  Original: https://catalog.ourworldindata.org/garden/covid/latest/compact/compact.csv
-  Note: full compact.csv is ~172MB. This file keeps only the columns the plotter
-  uses (country, date, total_cases, total_deaths, continent, population): 607209 rows.
+COVID-19 Data Repository by the Center for Systems Science and Engineering
+(CSSE) at Johns Hopkins University, CC BY 4.0.
+https://github.com/CSSEGISandData/COVID-19
+Confirmed, death and recovery time series and the ISO/FIPS lookup are frozen
+archives. JHU geography identifiers preserve old country URLs such as US.
+The worldwide recovery series ended in August 2021. US recoveries were last
+positive on December 13, 2020. Historical active totals require compatible
+reported components. Ship and event histories remain accessible separately.
+western-sahara.csv preserves the original infotinks chart's 321 daily
+observations through December 7, 2020. This geography was removed from the
+final upstream JHU file. Counts were extracted from its historical Cases,
+Deaths and Recovered traces at html-plots/WesternSahara-plot-NORMAL.html.
 
-nytimes-us-states.csv
-  US states used by usa-states/states-plot.py
-  Original: https://raw.githubusercontent.com/nytimes/covid-19-data/master/us-states.csv
-  Repo: https://github.com/nytimes/covid-19-data
-  Coverage: 2020-01-21 through 2023-03-23 (61942 rows)
+US states and California
+------------------------
+NY Times, https://github.com/nytimes/covid-19-data
+nytimes-us-states.csv is the original bundled state archive. National us.csv
+comes from the same project. Both end March 23, 2023.
 
-chhs-covid19cases-test.csv
-  California counties used by usa-ca/county-plot.py
-  Original: https://data.chhs.ca.gov/dataset/f333528b-4d38-4814-bebb-12db1f10f535/resource/046cdd2b-31e5-4d34-9ed3-b48cdbc4be7a/download/covid19cases_test.csv
-  Dataset: https://data.chhs.ca.gov/dataset/covid-19-time-series-metrics-by-county-and-state
-  Coverage: 2020-02-01 through 2023-12-19
-  Note: live CHHS portal often returns HTTP 403 to Python urllib; curl worked.
+CDC aggregate, https://data.cdc.gov/d/pwn4-m3yp
+Weekly cases/deaths and publisher cumulative totals through May 10, 2023.
+Iowa ceased aggregate reporting April 1. The two New York components (state
+excluding NYC, and NYC) must both be available for a statewide observation.
 
-covidtimelinecanada-cases-pt.csv
-  Canada provincial cases used by canada/canada-plot.py
-  Original: https://raw.githubusercontent.com/ccodwg/CovidTimelineCanada/main/data/pt/cases_pt.csv
-  Site: https://opencovid.ca/
+CDC public case surveillance, https://data.cdc.gov/d/n8mc-b4w4
+Published case records grouped by case month and state or California county
+of residence. Month-end dates represent the whole case month. Records with a
+missing public geography are excluded from local figures. Participating
+jurisdictions, incomplete submissions and privacy suppression affect coverage.
+CDC discontinued new case surveillance in July 2024.
 
-covidtimelinecanada-deaths-pt.csv
-  Canada provincial deaths used by canada/canada-plot.py
-  Original: https://raw.githubusercontent.com/ccodwg/CovidTimelineCanada/main/data/pt/deaths_pt.csv
-  Site: https://opencovid.ca/
+NCHS provisional death certificates, https://data.cdc.gov/d/r8kw-7aab
+Weekly, monthly, annual and all-time totals. Suppressed counts stay blank.
+The states, DC and Puerto Rico are covered. Certificate and surveillance
+death counts have different definitions. NCHS releases incorporate revisions.
 
-Not bundled (fallback only, ~100MB):
-  NY Times us-counties.csv was the CHHS fallback.
-  Original: https://raw.githubusercontent.com/nytimes/covid-19-data/master/us-counties.csv
-  The county plotter used to download that if CHHS failed; that download path is
-  left commented in usa-ca/county-plot.py.
+NY State DOH daily and weekly, https://health.data.ny.gov/d/jvfi-ffup
+https://health.data.ny.gov/d/9zcc-38cf
+Daily counts use the STATEWIDE published new-positive field. Weekly counts of
+laboratory-confirmed cases require nonmissing counts for all 62 counties.
+They cover different reporting windows.
+
+California Department of Public Health (CDPH)
+https://data.chhs.ca.gov/dataset/covid-19-time-series-metrics-by-county-and-state
+chhs-covid19cases-test.csv is the bundled daily archive through Dec 19, 2023.
+The field date must be present to assign an observation to a day.
+https://data.chhs.ca.gov/dataset/respiratory-virus-dashboard
+The successor supplies weekly state and public-health-region counts for all
+ages. Season boundary placeholders and mismatched MMWR week/date combinations
+are excluded. County data are never inferred from a region.
+
+San Francisco Department of Public Health
+https://data.sf.gov/d/g2di-xufg
+https://data.sf.gov/d/xtu7-vn3r
+Death-certificate counts and positive tests retain separate definitions.
+
+San Diego County Epidemiology and Immunization Services Branch
+https://www.sandiegocounty.gov/content/sdc/hhsa/programs/phs/community_epidemiology/dc/respiratoryviruses/surveillance.html
+The current report gives this week and the preceding week's deaths by week
+of report. The build keeps previous weekly observations and takes revisions
+from the latest report. san-diego-seasons.csv contains confirmed/probable
+cases and deaths for complete seasons, using the later revised totals when
+a later report republished the prior season. Original tables are on page 2.
+https://www.sandiegocounty.gov/content/dam/sdc/hhsa/programs/phs/Epidemiology/SDC_Annual_2023-24_Respiratory_Surveillance.pdf
+https://www.sandiegocounty.gov/content/dam/sdc/hhsa/programs/phs/Epidemiology/SDC_Annual_2024-25_Respiratory_Surveillance.pdf
+https://www.sandiegocounty.gov/content/dam/sdc/hhsa/programs/phs/Epidemiology/SDC_Annual_2025-26_Respiratory_Surveillance.pdf
+
+Canada
+------
+COVID-19 Canada Open Data Working Group, https://github.com/ccodwg/CovidTimelineCanada
+covidtimelinecanada-cases-pt.csv and covidtimelinecanada-deaths-pt.csv retain
+each province or territory's source dates and values through 2023.
+https://health-infobase.canada.ca/covid-19/
+The PHAC archive supplies reported seven-day changes and cumulative totals.
+Rows that lack a reporting update or a valid incident value cannot extend a
+provincial series by carrying its cumulative total forward.
+https://health-infobase.canada.ca/respiratory-virus-surveillance/explore.html
+FluWatch+ files for the 2024-25 and 2025-26 seasons and the current season
+give weekly laboratory detections. Aggregated regions are excluded from
+provincial comparisons. Previously published seasons are retained at rollover.
+https://www.alberta.ca/stats/dashboard/respiratory-virus-dashboard.htm?data=summary
+Alberta's weekly lab-confirmed case chart supplies a published week start;
+the graph places the observation on the corresponding Saturday.
+https://data.ontario.ca/dataset/status-of-covid-19-cases-in-ontario
+Ontario's revised cumulative death series ends November 7, 2024.
+https://www.donneesquebec.ca/recherche/dataset/covid-19-portrait-quotidien-des-cas-confirmes
+Québec MSSS daily cumulative and new cases/deaths extend through August 29,
+2026. The publisher suspended this historical feed on September 3, 2026.
+
+Earlier project snapshots
+-------------------------
+owid-compact.csv is the August 2026 snapshot used by the previous world
+plotter. It is retained for reproducibility. Current graphs use WHO directly.
+https://docs.owid.io/projects/etl/api/covid/
+The versioned files in example-output are historical examples.

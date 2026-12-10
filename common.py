@@ -1,3 +1,5 @@
+"""Historical plotting helpers. Current graph entry points use dashboard.build."""
+
 import string
 import datetime
 import io

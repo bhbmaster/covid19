@@ -39,3 +39,10 @@ dev-docker-env/last-docker-build.txt
 canada/canada-cases.csv
 canada/canada-deaths.csv
 canada/canada-merged.csv
+
+.venv/
+.covid-cache/
+.chart-build.lock
+chart-releases/
+published
+dashboard/__pycache__/

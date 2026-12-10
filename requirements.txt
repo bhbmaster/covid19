@@ -1,7 +1,1 @@
-plotly
-bs4
-lxml
-htmlmin2
-scikit-learn
-numpy
-pandas
+pypdf==6.21.4
