@@ -45,6 +45,9 @@ urls = {
         "state,start_date,end_date,covid_19_deaths",
         "`group`='By Total'",
     ),
+    "nhsn": socrata(
+        CDC, "ua7e-t2fy", "jurisdiction,weekendingdate,totalconfc19newadm"
+    ),
     "ny-daily": socrata(
         NY, "jvfi-ffup", "test_date,total_new_positives", "geography_level='STATEWIDE'"
     ),
@@ -75,7 +78,8 @@ urls = {
 }
 
 # Immutable releases and discontinued feeds are reused on later runs.
-ARCHIVES = {"cdc-cases", "phac", "lab-2024", "lab-2025", "sf-deaths"}
+# San Francisco's death-certificate feed is still revised and extended.
+ARCHIVES = {"cdc-cases", "phac", "lab-2024", "lab-2025"}
 
 
 JHU_BASE = "https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/"

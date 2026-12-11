@@ -237,6 +237,20 @@ def states(files):
             r["test_date"][:10],
             r["total_new_positives"],
         )
+    # NHSN hospital reporting was voluntary from May to October 2024, so counts
+    # in that window cover fewer hospitals. Regional rows are excluded.
+    names = {**STATE_NAMES, "USA": "United States"}
+    for r in rows(files["nhsn"]):
+        area = names.get(r["jurisdiction"])
+        if area:
+            panel.add(
+                area,
+                "admissions",
+                "NHSN hospitals",
+                "week",
+                r["weekendingdate"][:10],
+                r["totalconfc19newadm"],
+            )
     for r in rows(files["ny-week"]):
         if int(r["counties"]) == 62:
             panel.add(

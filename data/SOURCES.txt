@@ -50,6 +50,12 @@ Weekly, monthly, annual and all-time totals. Suppressed counts stay blank.
 The states, DC and Puerto Rico are covered. Certificate and surveillance
 death counts have different definitions. NCHS releases incorporate revisions.
 
+NHSN Weekly Hospital Respiratory Data, https://data.cdc.gov/d/ua7e-t2fy
+Weekly new admissions of patients with laboratory-confirmed COVID-19
+(totalconfc19newadm) by state, territory and the national total, from
+August 8, 2020. Regional rows are excluded. Reporting was voluntary between
+May 1 and October 31, 2024, so those weeks cover fewer hospitals.
+
 NY State DOH daily and weekly, https://health.data.ny.gov/d/jvfi-ffup
 https://health.data.ny.gov/d/9zcc-38cf
 Daily counts use the STATEWIDE published new-positive field. Weekly counts of
@@ -69,6 +75,8 @@ San Francisco Department of Public Health
 https://data.sf.gov/d/g2di-xufg
 https://data.sf.gov/d/xtu7-vn3r
 Death-certificate counts and positive tests retain separate definitions.
+The death-certificate feed is refreshed nightly because San Francisco
+continues to add and revise recent dates.
 
 San Diego County Epidemiology and Immunization Services Branch
 https://www.sandiegocounty.gov/content/sdc/hhsa/programs/phs/community_epidemiology/dc/respiratoryviruses/surveillance.html

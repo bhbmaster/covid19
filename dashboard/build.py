@@ -30,6 +30,7 @@ REQUIRED = {
         ("California", "cases", "CDC aggregate", "week", "2023-05-10"),
         ("California", "cert_deaths", "NCHS certificates", "week", "2026-12-05"),
         ("New York", "new_cases", "NYDOH weekly", "week", "2026-12-05"),
+        ("California", "admissions", "NHSN hospitals", "week", "2026-11-28"),
     ],
     "ca": [
         ("California", "cases", "CDPH archive", "day", "2023-12-19"),
